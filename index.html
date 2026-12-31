@@ -146,7 +146,7 @@ if(D.m||D.p){pick[id]=Math.max(1,v+(D.p?pas:-pas));box.querySelector('.step b').
 if(D.c){chrono(e[5]=='min'?v*60:v,e[1]);return}
 const ex={...x.ex},z=Array.from({length:e[2]},(_,i)=>(ex[id]||[])[i]??null),i=+D.i;z[i]=z[i]==null?v:null;ex[id]=z;const ch={ex};
 if(EX[p.t].every(q=>(ex[q[0]]||[]).filter(y=>y!=null).length>=q[2]))ch.fait=true;save(ch);if(z[i]!=null&&e[6])chrono(e[6],'Repos')}
-else if(D.f)save({fait:D.f=='1'?(x.fait===true?null:true):(x.fait===false?null:false)});
+else if(D.f)save({fait:D.f=='1'});
 else if(D.e)save({effort:x.effort==D.e?null:+D.e});else if(D.d)save({douleur:x.douleur==D.d?null:D.d});
 const key=['s','i','f','e','d'].filter(k=>D[k]!=null).map(k=>`[data-${k}="${D[k]}"]`).join('');all();$('seance').querySelector('button'+key)?.focus({preventScroll:true})});
 $('seance').addEventListener('change',ev=>{const t=ev.target;if(t.id=='note'){save({note:t.value.slice(0,300)});return}
